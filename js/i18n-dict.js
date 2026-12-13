@@ -118,6 +118,9 @@ window.VC_I18N = {
     'materialModal.videoPlaceholderTitle': 'Video in arrivo',
     'materialModal.videoPlaceholderText': 'Stiamo preparando contenuti video di approfondimento su lavorazione, posa e manutenzione di questo materiale.',
     'materialModal.brochureAlluminio': 'Catalogo Sosoares — Sistemi di Alluminio e Vetro per Architettura',
+    'materialModal.schedePvc': 'Schede tecniche finestre in PVC',
+    'materialModal.schedeLegno': 'Schede tecniche finestre in legno',
+    'materialModal.pageOpen': 'Apri la scheda',
     'materialModal.videoPivot': 'Porta a bilico (pivot door)',
     'materialModal.videoSliding': 'Porta scorrevole',
 
@@ -414,6 +417,9 @@ window.VC_I18N = {
     'materialModal.videoPlaceholderTitle': 'Video coming soon',
     'materialModal.videoPlaceholderText': "We're preparing in-depth videos on processing, installation and maintenance of this material.",
     'materialModal.brochureAlluminio': 'Sosoares Catalogue — Aluminium and Glass Systems for Architecture',
+    'materialModal.schedePvc': 'PVC window technical data sheets',
+    'materialModal.schedeLegno': 'Timber window technical data sheets',
+    'materialModal.pageOpen': 'Open the data sheet',
     'materialModal.videoPivot': 'Pivot door',
     'materialModal.videoSliding': 'Sliding door',
 
@@ -710,6 +716,9 @@ window.VC_I18N = {
     'materialModal.videoPlaceholderTitle': 'Vídeo próximamente',
     'materialModal.videoPlaceholderText': 'Estamos preparando contenidos de vídeo sobre fabricación, instalación y mantenimiento de este material.',
     'materialModal.brochureAlluminio': 'Catálogo Sosoares — Sistemas de Aluminio y Vidrio para Arquitectura',
+    'materialModal.schedePvc': 'Fichas técnicas de ventanas de PVC',
+    'materialModal.schedeLegno': 'Fichas técnicas de ventanas de madera',
+    'materialModal.pageOpen': 'Abrir la ficha',
     'materialModal.videoPivot': 'Puerta pivotante',
     'materialModal.videoSliding': 'Puerta corredera',
 
@@ -1006,6 +1015,9 @@ window.VC_I18N = {
     'materialModal.videoPlaceholderTitle': 'Vídeo brevemente',
     'materialModal.videoPlaceholderText': 'Estamos a preparar conteúdos de vídeo sobre fabrico, instalação e manutenção deste material.',
     'materialModal.brochureAlluminio': 'Catálogo Sosoares — Sistemas de Alumínio e Vidro para Arquitetura',
+    'materialModal.schedePvc': 'Fichas técnicas de janelas em PVC',
+    'materialModal.schedeLegno': 'Fichas técnicas de janelas em madeira',
+    'materialModal.pageOpen': 'Abrir a ficha',
     'materialModal.videoPivot': 'Porta pivotante',
     'materialModal.videoSliding': 'Porta de correr',
 

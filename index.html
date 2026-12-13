@@ -1859,6 +1859,7 @@
       icon: '<svg viewBox="0 0 24 24"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h10v10H7V7zm2 2v6h6V9H9z"/></svg>',
       photo: 'images/materiale-pvc.jpg',
       specKeys: ['materials.pvcFeat1', 'materials.pvcFeat2', 'materials.pvcFeat3', 'materials.pvcFeat4'],
+      brochures: [{ nameKey: 'materialModal.schedePvc', url: 'schede-tecniche.html#pvc', actionKey: 'materialModal.pageOpen' }],
     },
     legno: {
       nameKey: 'materials.legnoName',
@@ -1867,6 +1868,7 @@
       icon: '<svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21c1.06-1.06 3.43-2.9 6.82-3.5 1.07 2.11 2.18 3.94 3.18 5.5C19.5 19 22 13 22 8h-5z"/></svg>',
       photo: 'images/materiale-legno.jpg',
       specKeys: ['materials.legnoFeat1', 'materials.legnoFeat2', 'materials.legnoFeat3', 'materials.legnoFeat4'],
+      brochures: [{ nameKey: 'materialModal.schedeLegno', url: 'schede-tecniche.html#legno', actionKey: 'materialModal.pageOpen' }],
     },
     alluminio: {
       nameKey: 'materials.alluminioName',
@@ -1908,7 +1910,7 @@
       ? m.brochures.map(b => `
         <a class="material-modal-doc" href="${b.url}" target="_blank" rel="noopener">
           ${pdfDocIcon}
-          <div><strong>${vcT(b.nameKey)}</strong><span>${b.size ? b.size + ' · ' : ''}${vcT('materialModal.pdfOpen')}</span></div>
+          <div><strong>${vcT(b.nameKey)}</strong><span>${b.size ? b.size + ' · ' : ''}${vcT(b.actionKey || 'materialModal.pdfOpen')}</span></div>
         </a>`).join('')
       : infoPlaceholder;
     document.getElementById('materialModalVideo').innerHTML = (m.videos && m.videos.length)

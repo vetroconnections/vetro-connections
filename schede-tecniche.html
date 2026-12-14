@@ -159,7 +159,8 @@
     .sch-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
     .sch-card { border:1px solid var(--border); border-radius:var(--radius-md); padding:18px; box-shadow:var(--shadow-sm); break-inside:avoid; }
     .sch-card h3 { font-size:1.05rem; color:var(--primary); margin-bottom:10px; }
-    .sch-img { display:block; width:100%; height:170px; margin-bottom:12px; background:var(--bg); border-radius:var(--radius-sm); }
+    .sch-img { display:block; width:100%; height:220px; object-fit:contain; margin-bottom:12px; background:#fff; }
+    .sch-pdf { display:inline-block; margin-top:12px; font-size:.85rem; font-weight:600; color:var(--secondary); text-decoration:underline; }
     .sch-card table { width:100%; border-collapse:collapse; font-size:.85rem; }
     .sch-card th, .sch-card td { padding:7px 0; border-top:1px solid var(--border); vertical-align:top; }
     .sch-card th { text-align:left; font-weight:500; color:var(--text-mid); }
@@ -167,12 +168,11 @@
     .sch-note { margin:28px 0 20px; font-size:.85rem; color:var(--text-mid); }
     .sch-print { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:9px 16px; font-weight:600; color:var(--primary-dark); cursor:pointer; }
     .sch-cta { display:inline-block; background:var(--accent); color:#fff; border-radius:var(--radius-sm); padding:12px 22px; font-weight:600; }
-    @media print { .navbar,.mobile-menu,.footer,.wa-widget,.sch-print,.sch-cta { display:none !important; } .legal-hero { background:none; color:#000; padding:0; } .sch-wrap { padding-top:16px; } .sch-grid { grid-template-columns:1fr 1fr; } }
+    @media print { .navbar,.mobile-menu,.footer,.wa-widget,.sch-print,.sch-cta,.sch-pdf { display:none !important; } .legal-hero { background:none; color:#000; padding:0; } .sch-wrap { padding-top:16px; } .sch-grid { grid-template-columns:1fr 1fr; } }
   </style>
   <script src="js/i18n-dict.js"></script>
   <script src="js/i18n-pages.js"></script>
   <script src="js/i18n-schede.js"></script>
-  <script src="js/profilo-3d.js"></script>
   <script src="js/i18n.js"></script>
 </head>
 <body>
@@ -270,12 +270,17 @@
       { n:'IV 92',                    d:92, uw:0.75, g:[36,48], s:2, db:45, kg:130 },
     ],
   };
+  // disegni tecnici disponibili in images/profili/ (nome scheda -> estensione)
+  const DISEGNI = { 'ideal-4000':'png', 'ideal-5000':'jpg', 'ideal-7000':'png', 'ideal-8000':'png', 'ideal-neo-ad':'jpg', 'ideal-neo-md':'jpg',
+    'energeto-neo':'jpg', 'iv-68-classico-rustico':'png', 'iv-92':'png' };
+  const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const disegno = n => DISEGNI[slug(n)] ? `<img class="sch-img" loading="lazy" src="images/profili/${slug(n)}.${DISEGNI[slug(n)]}" alt="${vcT('sch.preview')} ${n}">` : '';
   function renderSchede() {
     const num = v => vcLang() === 'en' ? v.toFixed(2) : v.toFixed(2).replace('.', ',');
     const row = (key, val) => `<tr><th>${vcT('sch.' + key)}</th><td>${val}</td></tr>`;
     Object.keys(SCHEDE).forEach(id => {
       document.getElementById(id).innerHTML = SCHEDE[id].map(m => `
-        <article class="sch-card"><h3>${m.n}</h3>${profilo3D(m, id === 'schLegno' ? 'legno' : 'pvc', vcT('sch.preview') + ' ' + m.n)}<table>
+        <article class="sch-card"><h3>${m.n}</h3>${disegno(m.n)}<table>
           ${row('depth', m.d + ' mm')}
           ${row('uw', num(m.uw) + ' W/m²K')}
           ${row('glass', Array.isArray(m.g) ? vcT('sch.range').replace('{a}', m.g[0]).replace('{b}', m.g[1]) : vcT('sch.upTo') + ' ' + m.g + ' mm')}
@@ -283,7 +288,7 @@
           ${m.c ? row('chambers', m.c) : ''}
           ${m.db ? row('sound', m.db + ' dB') : ''}
           ${row('weight', m.kg + ' kg')}
-        </table></article>`).join('');
+        </table><a class="sch-pdf" href="assets/schede/${slug(m.n)}.pdf" target="_blank" rel="noopener">${vcT('sch.pdf')}</a></article>`).join('');
     });
   }
   document.addEventListener('vc:langchange', renderSchede);

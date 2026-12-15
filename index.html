@@ -448,6 +448,11 @@
     .pergola-section { position:relative; background-image:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)), url('images/pergola-section-bg.jpg'); background-size:cover; background-position:center; }
     .pergola-section .section-header { width:fit-content; max-width:100%; margin-left:auto; margin-right:auto; background:rgba(255,255,255,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-radius:var(--radius-md); padding:8px 16px; box-shadow:0 12px 40px rgba(15,23,42,.12); }
     .pergola-section .material-modal-doc { background:rgba(255,255,255,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); padding:12px 16px; box-shadow:0 8px 24px rgba(15,23,42,.18); }
+    .yt-play { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; width:100%; aspect-ratio:16/9; border:none; border-radius:var(--radius-md); background:linear-gradient(135deg,#1E3A8A,#1E40AF); color:#fff; cursor:pointer; padding:16px; }
+    .yt-play svg { width:56px; height:56px; fill:#fff; background:rgba(255,255,255,.18); border-radius:50%; padding:12px; }
+    .yt-play em { font-style:normal; font-size:.82rem; opacity:.9; text-align:center; }
+    .yt-play:hover svg { background:rgba(255,255,255,.3); }
+    .material-modal-video-item iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:var(--radius-md); display:block; }
     .material-modal-video-item video { width:100%; border-radius:var(--radius-md); background:#000; display:block; }
     .material-modal-video-item span { display:block; margin-top:8px; font-size:0.85rem; font-weight:600; color:var(--text-mid); }
     @media (max-width:600px) {
@@ -1860,6 +1865,9 @@
       photo: 'images/materiale-pvc.jpg',
       specKeys: ['materials.pvcFeat1', 'materials.pvcFeat2', 'materials.pvcFeat3', 'materials.pvcFeat4'],
       brochures: [{ nameKey: 'materialModal.schedePvc', url: 'schede-tecniche.html#pvc', actionKey: 'materialModal.pageOpen' }],
+      videos: [
+        { titleKey: 'materialModal.videoHst', yt: 'gyogN3VBWJE' },
+      ],
     },
     legno: {
       nameKey: 'materials.legnoName',
@@ -1916,7 +1924,9 @@
     document.getElementById('materialModalVideo').innerHTML = (m.videos && m.videos.length)
       ? `<div class="material-modal-video-list">${m.videos.map(v => `
         <div class="material-modal-video-item">
-          <video controls preload="metadata" src="${v.src}"></video>
+          ${v.yt
+            ? `<button type="button" class="yt-play" data-yt="${v.yt}" aria-label="${vcT('materialModal.videoPlay')}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><em>${vcT('materialModal.videoPlay')}</em></button>`
+            : `<video controls preload="metadata" src="${v.src}"></video>`}
           <span>${vcT(v.titleKey)}</span>
         </div>`).join('')}</div>`
       : videoPlaceholder;
@@ -1933,7 +1943,21 @@
     }
   });
 
+  // YouTube: il video viene caricato (da youtube-nocookie.com) solo al clic.
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.yt-play');
+    if (!b) return;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.title = b.nextElementSibling ? b.nextElementSibling.textContent : 'YouTube';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    b.replaceWith(f);
+  });
+
   function closeMaterialModal() {
+    document.querySelectorAll('#materialModalVideo iframe').forEach(f => f.remove());
     document.getElementById('materialModalOverlay').classList.remove('open');
     document.body.style.overflow = '';
   }

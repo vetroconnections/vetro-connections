@@ -16,7 +16,7 @@ window.VC_I18N = {
 
     'hero.badge': 'Diretto dal Produttore · Qualità CE',
     'hero.title': 'Finestre e porte in <em>PVC, legno e alluminio</em> su misura',
-    'hero.sub': 'Configura online in 5 minuti, ricevi il preventivo in breve tempo. Produzione europea certificata, consegna in tutta Italia. Rilievi in situ a Treviso e provincia.',
+    'hero.sub': 'Rilievo e posa a Treviso e provincia. Configura online in 5 minuti e ricevi il preventivo in breve tempo. Produzione europea certificata, consegna in tutta Italia.',
     'hero.ctaPrimary': 'Configura Ora, Gratis',
     'hero.ctaSecondary': 'Scopri i Prodotti',
     'hero.stat1Label': 'Finestre installate',
@@ -43,7 +43,7 @@ window.VC_I18N = {
     'features.title': 'Tecnologia e qualità senza compromessi',
     'features.sub': 'Finestre e porte in PVC, legno e alluminio prodotte in Europa con i più alti standard di efficienza energetica.',
     'features.card1Title': 'Configuratore Online',
-    'features.card1Text': 'Configura dimensioni, apertura, colore e vetro in 5 minuti. Preventivo immediato e preciso.',
+    'features.card1Text': 'Configura dimensioni, apertura, colore e vetro in 5 minuti. Preventivo preciso in breve tempo.',
     'features.card2Title': 'Alta Efficienza Energetica',
     'features.card2Text': 'Triplo vetro con canalina calda fino a Uw 0.5. Risparmi evidenti sulla bolletta energetica.',
     'features.card3Title': 'Certificazione Europea',
@@ -242,7 +242,7 @@ window.VC_I18N = {
     'faq.a20': 'In Italia esistono da anni incentivi statali (come le detrazioni fiscali per la riqualificazione energetica) per la sostituzione di finestre e porte con serramenti più efficienti. Percentuali, requisiti e scadenze cambiano di anno in anno: ti consigliamo di verificare le condizioni aggiornate con un commercialista o CAF. Siamo comunque disponibili a fornirti tutte le specifiche tecniche dei nostri serramenti utili per la pratica.',
 
     'cta.title': 'Pronto a configurare le tue finestre?',
-    'cta.text': 'Usa il nostro configuratore gratuito e ricevi un preventivo immediato. Nessun impegno.',
+    'cta.text': 'Usa il nostro configuratore gratuito e ricevi il preventivo in breve tempo. Nessun impegno.',
     'cta.btnSecondary': 'Contattaci',
 
     'contact.label': 'Contatti',
@@ -317,7 +317,7 @@ window.VC_I18N = {
 
     'hero.badge': 'Direct from the Manufacturer · CE Quality',
     'hero.title': 'Custom <em>PVC, wood and aluminium</em> windows and doors',
-    'hero.sub': 'Configure online in 5 minutes and get your quote shortly after. Certified European production, delivery across Italy. On-site surveys in Treviso and the surrounding province.',
+    'hero.sub': 'On-site survey and installation in Treviso and its province. Configure online in 5 minutes and get your quote shortly after. Certified European production, delivery across Italy.',
     'hero.ctaPrimary': 'Configure Now, Free',
     'hero.ctaSecondary': 'Discover Our Products',
     'hero.stat1Label': 'Windows installed',
@@ -344,7 +344,7 @@ window.VC_I18N = {
     'features.title': 'Technology and quality without compromise',
     'features.sub': 'PVC, wood and aluminium windows and doors made in Europe to the highest energy-efficiency standards.',
     'features.card1Title': 'Online Configurator',
-    'features.card1Text': 'Configure size, opening, colour and glass in 5 minutes. Instant, accurate quote.',
+    'features.card1Text': 'Configure size, opening, colour and glass in 5 minutes. An accurate quote in a short time.',
     'features.card2Title': 'High Energy Efficiency',
     'features.card2Text': 'Triple glazing with warm edge spacer down to Uw 0.5. Noticeable savings on your energy bill.',
     'features.card3Title': 'European Certification',
@@ -543,7 +543,7 @@ window.VC_I18N = {
     'faq.a20': 'In Italy, state incentives have existed for years (such as tax deductions for energy renovation) for replacing windows and doors with more efficient ones. Percentages, requirements and deadlines change every year: we recommend checking the current conditions with an accountant or tax assistance centre. We are of course available to provide all the technical specifications of our windows and doors needed for the application.',
 
     'cta.title': 'Ready to configure your windows?',
-    'cta.text': 'Use our free configurator and get an instant quote. No obligation.',
+    'cta.text': 'Use our free configurator and get your quote shortly after. No obligation.',
     'cta.btnSecondary': 'Contact Us',
 
     'contact.label': 'Contact',
@@ -618,7 +618,7 @@ window.VC_I18N = {
 
     'hero.badge': 'Directo del Fabricante · Calidad CE',
     'hero.title': 'Ventanas y puertas a medida en <em>PVC, madera y aluminio</em>',
-    'hero.sub': 'Configura online en 5 minutos y recibe tu presupuesto en poco tiempo. Producción europea certificada, entrega en toda Italia. Toma de medidas a domicilio en Treviso y provincia.',
+    'hero.sub': 'Toma de medidas e instalación en Treviso y provincia. Configura online en 5 minutos y recibe tu presupuesto en poco tiempo. Producción europea certificada, entrega en toda Italia.',
     'hero.ctaPrimary': 'Configura Ahora, Gratis',
     'hero.ctaSecondary': 'Descubre los Productos',
     'hero.stat1Label': 'Ventanas instaladas',
@@ -645,7 +645,7 @@ window.VC_I18N = {
     'features.title': 'Tecnología y calidad sin compromisos',
     'features.sub': 'Ventanas y puertas en PVC, madera y aluminio fabricadas en Europa con los más altos estándares de eficiencia energética.',
     'features.card1Title': 'Configurador Online',
-    'features.card1Text': 'Configura medidas, apertura, color y vidrio en 5 minutos. Presupuesto inmediato y preciso.',
+    'features.card1Text': 'Configura medidas, apertura, color y vidrio en 5 minutos. Presupuesto preciso en poco tiempo.',
     'features.card2Title': 'Alta Eficiencia Energética',
     'features.card2Text': 'Triple vidrio con cámara caliente hasta Uw 0.5. Ahorro notable en la factura energética.',
     'features.card3Title': 'Certificación Europea',
@@ -844,7 +844,7 @@ window.VC_I18N = {
     'faq.a20': 'En Italia existen desde hace años incentivos estatales (como las deducciones fiscales por rehabilitación energética) para la sustitución de ventanas y puertas por carpinterías más eficientes. Los porcentajes, requisitos y plazos cambian cada año: te recomendamos verificar las condiciones actualizadas con un asesor fiscal. En cualquier caso, estamos disponibles para proporcionarte todas las especificaciones técnicas de nuestras carpinterías necesarias para el trámite.',
 
     'cta.title': '¿Listo para configurar tus ventanas?',
-    'cta.text': 'Usa nuestro configurador gratuito y recibe un presupuesto al instante. Sin compromiso.',
+    'cta.text': 'Usa nuestro configurador gratuito y recibe tu presupuesto en poco tiempo. Sin compromiso.',
     'cta.btnSecondary': 'Contáctanos',
 
     'contact.label': 'Contacto',
@@ -919,7 +919,7 @@ window.VC_I18N = {
 
     'hero.badge': 'Direto do Fabricante · Qualidade CE',
     'hero.title': 'Janelas e portas em <em>PVC, madeira e alumínio</em> à medida',
-    'hero.sub': 'Configure online em 5 minutos e receba o seu orçamento pouco depois. Produção europeia certificada, entrega em toda a Itália. Levantamento de medidas ao domicílio em Treviso e província.',
+    'hero.sub': 'Levantamento de medidas e instalação em Treviso e província. Configure online em 5 minutos e receba o seu orçamento pouco depois. Produção europeia certificada, entrega em toda a Itália.',
     'hero.ctaPrimary': 'Configurar Agora, Grátis',
     'hero.ctaSecondary': 'Descobrir os Produtos',
     'hero.stat1Label': 'Janelas instaladas',
@@ -946,7 +946,7 @@ window.VC_I18N = {
     'features.title': 'Tecnologia e qualidade sem compromissos',
     'features.sub': 'Janelas e portas em PVC, madeira e alumínio fabricadas na Europa com os mais elevados padrões de eficiência energética.',
     'features.card1Title': 'Configurador Online',
-    'features.card1Text': 'Configure dimensões, abertura, cor e vidro em 5 minutos. Orçamento imediato e preciso.',
+    'features.card1Text': 'Configure dimensões, abertura, cor e vidro em 5 minutos. Orçamento preciso em pouco tempo.',
     'features.card2Title': 'Alta Eficiência Energética',
     'features.card2Text': 'Vidro triplo com espaçador de borda quente até Uw 0.5. Poupança evidente na fatura energética.',
     'features.card3Title': 'Certificação Europeia',
@@ -1145,7 +1145,7 @@ window.VC_I18N = {
     'faq.a20': 'Em Itália existem há anos incentivos estatais (como as deduções fiscais para a reabilitação energética) para a substituição de janelas e portas por caixilharias mais eficientes. Percentagens, requisitos e prazos mudam todos os anos: aconselhamos verificar as condições atualizadas com um contabilista. De qualquer forma, estamos disponíveis para fornecer todas as especificações técnicas das nossas caixilharias úteis para o processo.',
 
     'cta.title': 'Pronto para configurar as suas janelas?',
-    'cta.text': 'Use o nosso configurador gratuito e receba um orçamento imediato. Sem compromisso.',
+    'cta.text': 'Use o nosso configurador gratuito e receba o seu orçamento pouco depois. Sem compromisso.',
     'cta.btnSecondary': 'Contacte-nos',
 
     'contact.label': 'Contacto',

@@ -1381,7 +1381,7 @@ function buildPreviewSVG(compact) {
   const op = st.opening || (st.vasistasExtra ? 'vasistas' : null);
   const isDouble = (type === 'porta-finestra' || type === 'finestra') && op === '2a';
   const isDoor = type === 'porta-finestra' || type === 'porta-ingresso';
-  const isRibalta = false;
+  const isRibalta = /^ar-/.test(op || '');
   const isFisso = type === 'vetro-fisso';
   const isScorrevole = type === 'scorrevole';
 
@@ -1415,7 +1415,7 @@ function buildPreviewSVG(compact) {
     return `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg">${parts.join('')}</svg>`;
   }
 
-  const profFill = pc.wood ? 'url(#wood)' : pc.color;
+  const profFill = pc.wood ? 'url(#wood)' : pc.color.startsWith('linear') ? '#9AA3A8' : pc.color;
 
   // === OUTER FRAME ===
   parts.push(`<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="3" fill="${profFill}" stroke="${pc.stroke}" stroke-width="${F}" filter="url(#fs)"/>`);
@@ -1448,6 +1448,14 @@ function buildPreviewSVG(compact) {
     parts.push(`<line x1="${midX-aw}" y1="${midY}" x2="${midX+aw}" y2="${midY}" stroke="#1E40AF" stroke-width="2" opacity=".75"/>`);
     parts.push(`<polygon points="${midX-aw},${midY} ${midX-aw+6},${midY-5} ${midX-aw+6},${midY+5}" fill="#1E40AF" opacity=".75"/>`);
     parts.push(`<polygon points="${midX+aw},${midY} ${midX+aw-6},${midY-5} ${midX+aw-6},${midY+5}" fill="#1E40AF" opacity=".75"/>`);
+  } else if(op==='3a') {
+      const sep = F + G, sw = (fw - 2*sep) / 3, sh = fh - 2*sep, sy = fy + sep;
+      [0,1,2].forEach(i => {
+        const x = fx + sep + i*sw;
+        parts.push(`<rect x="${x}" y="${sy}" width="${sw}" height="${sh}" rx="2" fill="${profFill}" stroke="${pc.stroke}" stroke-width="${S}"/>`);
+        parts.push(`<rect x="${x+S}" y="${sy+S}" width="${sw-2*S}" height="${sh-2*S}" fill="${glassFill}" stroke="rgba(147,210,245,.5)" stroke-width=".8"/>`);
+        parts.push(openTri(i===2 ? '>' : '<', x+S, sy+S, sw-2*S, sh-2*S));
+      });
   } else if(isDouble) {
     const sep = F + G;
     const sw = (fw - 2*sep - F) / 2;
@@ -1508,14 +1516,14 @@ function buildPreviewSVG(compact) {
         parts.push(`<rect x="${sx2+sw/2-11}" y="${sy2+S+2}" width="22" height="4" rx="2" fill="#888"/>`);
       } else {
         if(isRibalta) parts.push(ribTri(gx,gy,gw,gh));
-        if(op==='rib-dx'||op==='1a-dx'||op==='int-dx'||(!op&&!isRibalta)) {
+        if(op==='rib-dx'||op==='1a-dx'||op==='int-dx'||op==='ar-dx'||op==='ext-dx'||(!op&&!isRibalta)) {
           parts.push(openTri('<',gx,gy,gw,gh));
-        } else if(op==='rib-sx'||op==='1a-sx'||op==='int-sx') {
+        } else if(op==='rib-sx'||op==='1a-sx'||op==='int-sx'||op==='ar-sx'||op==='ext-sx') {
           parts.push(openTri('>',gx,gy,gw,gh));
         }
 
         // Handle
-        const hOnLeft = op==='rib-sx'||op==='1a-sx'||op==='int-sx';
+        const hOnLeft = op==='rib-sx'||op==='1a-sx'||op==='int-sx'||op==='ar-sx'||op==='ext-sx';
         const hX = hOnLeft ? sx2+S+2 : sx2+sw-S-6;
         parts.push(`<rect x="${hX}" y="${sy2+sh/2-11}" width="4" height="22" rx="2" fill="#888"/>`);
       }
@@ -2197,7 +2205,7 @@ function renderAccList() {
       <div class="acc-check" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
       </div>
-      <div class="acc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="var(--primary)"><path d="${icons[a.id]||''}"/></svg></div>
+      <div class="acc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="var(--primary)">${icons[a.id]||''}</svg></div>
       <div class="acc-info">
         <div class="acc-name">${tr(a.name)}</div>
         <div class="acc-desc">${tr(a.desc)}</div>
@@ -3195,6 +3203,8 @@ function sendWa() {
   window.open('https://api.whatsapp.com/send?phone=393455086065&text='+encodeURIComponent(msg), '_blank');
 }
 </script>
+
+<script src="js/config-extra.js"></script>
 
 <!-- ══ WHATSAPP WIDGET ═══════════════════════════════ -->
 <div class="wa-widget">
